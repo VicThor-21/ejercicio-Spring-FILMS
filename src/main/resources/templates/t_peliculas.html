@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{title}">Gestión de Películas</title>
+</head>
+<body>
+    <div>
+        <h1 th:text="#{title}"></h1>
+    </div>
+    <div>
+        <form name="filtro" action="/peliculas" method="get">
+            <label for="categoria" th:text="#{categoria}"></label>
+            <select id="categoria" name="categoria">
+                <option value=""></option>
+                <option th:each="cat:${categorias}" th:value="${cat}" th:text="${cat}"></option>
+            </select>
+            <input type="submit" value="Buscar">
+        </form>
+    </div>
+    <br>
+    <div>
+        <table border="1">
+            <thead>
+                <tr>
+                    <td>ID</td>
+                    <td>TITULO</td>
+                    <td>DIRECTOR</td>
+                    <td>AÑO</td>
+                    <td>CATEGORIA</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="peli: ${peliculas}">
+                    <td th:text="${peli.id}"></td>
+                    <td th:text="${peli.titulo}"></td>
+                    <td th:text="${peli.director}"></td>
+                    <td th:text="${peli.anio}"></td>
+                    <td th:text="${peli.categoria}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <br>
+    <div>
+        <form name="nueva" action="/peliculas" method="post">
+            <label for="titulo">Título: </label>
+            <input type="text" name="titulo" id="titulo">
+            <label for="director">Director: </label>
+            <input type="text" name="director" id="director">
+            <label for="anio">Año: </label>
+            <input type="number" name="anio" id="anio">
+            <label for="categoria" th:text="#{categoria}"></label>
+            <select id="categoria" name="categoria">
+                <option value=""></option>
+                <option th:each="cat:${categorias}" th:value="${cat}" th:text="${cat}"></option>
+            </select>
+            <input type="submit" value="Crear">
+        </form>
+    </div>
+
+</body>
+</html>
